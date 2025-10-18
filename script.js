@@ -1,3 +1,20 @@
+//  Theme Mode
+const toggleBtn = document.querySelector(".toggle-btn");
+const icon = document.querySelector(".toggle-btn .icon");
+
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("light-mode");
+
+  if (document.body.classList.contains("light-mode")) {
+    icon.classList.remove("fa-moon");
+    icon.classList.add("fa-sun");
+  } else {
+    icon.classList.remove("fa-sun");
+    icon.classList.add("fa-moon");
+  }
+});
+
+
 // Music Player Section
 const image = document.getElementById("cover"),
   title = document.getElementById("music-title"),
@@ -15,22 +32,28 @@ const music = new Audio();
 
 const songs = [
   {
+    patch: "assets/1.mp3",
+    displayName: "Multo",
+    cover: "assets/1.png",
+    artist: "Cup of Joe",
+  },
+  {
     patch: "assets/2.mp3",
     displayName: "Penyangkalan",
     cover: "assets/2.png",
     artist: "For Revenge",
   },
   {
-    patch: "assets/1.mp3",
-    displayName: "Multo",
-    cover: "assets/1.jpg",
-    artist: "Cup of Joe",
-  },
-  {
     patch: "assets/3.mp3",
     displayName: "It Is The Answer",
-    cover: "assets/3.jpg",
+    cover: "assets/3.png",
     artist: "Reality Club",
+  },
+  {
+    patch: "assets/4.mp3",
+    displayName: "Pastikan Riuh Akhiri Malammu",
+    cover: "assets/4.png",
+    artist: "Perunggu",
   },
 ];
 
@@ -65,12 +88,43 @@ function pauseMusic() {
 
 function loadMusic(song) {
   music.src = song.patch;
-  title.textContent = song.displayName;
-  artist.textContent = song.artist;
   image.src = song.cover;
   background.src = song.cover;
+
+
+  // Music Player Text Animation 
+  setMusicInfo(song.displayName, song.artist);
 }
 
+function setMusicInfo(title, artist) {
+  const titleElement = document.getElementById("music-title");
+  const artistElement = document.getElementById("music-artist");
+  const titleWrapper = titleElement.parentElement;
+
+  titleElement.textContent = title;
+  artistElement.textContent = artist;
+
+  // Reset
+  titleElement.classList.remove("scroll-text");
+  titleElement.style.animation = "none";
+  titleWrapper.style.justifyContent = "center"; // default center
+
+  setTimeout(() => {
+    if (titleElement.scrollWidth > titleWrapper.clientWidth) {
+
+      titleElement.classList.add("scroll-text");
+      titleElement.style.animation = `scrollText ${titleElement.scrollWidth / 30}s linear infinite`;
+      titleWrapper.style.justifyContent = "flex-start";
+    } else {
+      titleElement.style.animation = "none";
+      titleWrapper.style.justifyContent = "center";
+      titleElement.style.transform = "translateX(0)";
+    }
+  }, 0);
+}
+
+
+// Change Music
 function ChangeMusic(direction) {
   musicIndex = (musicIndex + direction + songs.length) % songs.length;
   loadMusic(songs[musicIndex]);

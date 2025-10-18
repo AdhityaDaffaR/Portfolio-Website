@@ -18,6 +18,9 @@
       rel="stylesheet"
     />
 
+    <!-- Link CDNS Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <!-- Font Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,13 +40,21 @@
       <nav class="navbar">
         <a href="#hero">Home</a>
         <a href="#about">About</a>
-        <a href="#music-player">Music Player</a>
+        <a href="#music-player">Favorite Tunes</a>
         <a href="#services">Services</a>
         <a href="#contact">Contact</a>
       </nav>
 
+      <!-- Theme Mode -->
+       <button class="toggle-btn">
+        <div class="circle">
+          <i class='icon fas fa-moon'></i> 
+        </div>
+       </button>
+
+      
       <!-- Button Contact Me -->
-      <button class="gradient-btn">Contact Me</button>
+      <a href="#contact"><button class="gradient-btn">Contact Me</button></a>
     </header>
 
     <!-- Hero Section -->
@@ -117,13 +128,20 @@
         <img src="" id="bg-img" />
       </div>
 
+      <h2 class="music-side">Favorite</h2>
+
       <div class="music-container">
         <div class="player-img">
           <img src="" class="active" id="cover" />
         </div>
 
+        <div class="title-wrapper">
         <h2 id="music-title"></h2>
+        </div>
+        
+        <div class="title-wrapper">
         <h3 id="music-artist"></h3>
+        </div>
 
         <div class="player-progress" id="player-progress">
           <div class="progress" id="progress"></div>
@@ -139,6 +157,8 @@
           <i class="bx bx-skip-next" title="Next" id="next"></i>
         </div>
       </div>
+
+      <h2 class="music-side">Tunes</h2>
     </section>
 
     <!-- Services Section -->
@@ -190,7 +210,7 @@
 
     <!-- Contact Section -->
     <section class="contact" id="contact">
-      <h2 class="heading">Contact <span>Me</span></h2>
+      <h2 class="music-side">Contact <span>Me</span></h2>
 
       <form action="#">
         <div class="input-group">
