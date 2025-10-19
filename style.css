@@ -49,6 +49,7 @@ body {
   cursor: pointer;
   display: flex;
   align-items: center;
+  box-shadow: 0 0 10px var(--main-color);
   transition: 0.4s linear;
 }
 
@@ -128,7 +129,9 @@ body {
 }
 
 /* Theme Mode Other */
-
+.light-mode .music-player .music-side {
+  color: white;
+}
 
 /* Header */
 .header {
@@ -341,7 +344,7 @@ section {
   border: 2px solid var(--main-color);
   border-radius: 50%;
   color: var(--main-color);
-  margin: 3rem 0.5rem;
+  margin: 3rem 2.7rem 3rem 0rem;
   transition: 0.3s ease-in-out;
 }
 
@@ -523,7 +526,7 @@ section {
 .music-player .music-container .player-img img {
   object-fit: cover;
   border-radius: 20px;
-  transform: translateY(-80px);
+  transform: translateY(-60px);
   height: 0;
   width: 0;
   opacity: 0;
@@ -754,21 +757,34 @@ section {
 /* Footer */
 .footer {
   background-color: var(--bg-color);
-  padding: 25px 0;
+  padding: 3rem 0;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
 }
 
 .footer .social-icons {
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .footer ul {
-  text-align: center;
+
   font-size: 1.8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  gap: 1.8rem;
 }
 
 .footer ul li {
   display: inline-block;
-  margin-left: 20px;
+  margin: 0;
 }
 
 .footer ul li a {

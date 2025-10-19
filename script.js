@@ -55,6 +55,18 @@ const songs = [
     cover: "assets/4.png",
     artist: "Perunggu",
   },
+  {
+    patch: "assets/5.mp3",
+    displayName: "XXL",
+    cover: "assets/5.jpeg",
+    artist: "LANY",
+  },
+  {
+    patch: "assets/6.mp3",
+    displayName: "Why",
+    cover: "assets/6.jpeg",
+    artist: "Bazzi",
+  },
 ];
 
 let musicIndex = 0;
